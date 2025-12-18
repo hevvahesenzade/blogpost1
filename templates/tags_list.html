@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tags - Blog</title>
+    <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+    <style>
+        .tags-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        
+        .tags-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .tags-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .tag-item {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .tag-item:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .tag-info {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="tags-container">
+        <div class="tags-header">
+            <h1>Bütün Teqlər</h1>
+            <p>Bloq yazılarının teqləri</p>
+        </div>
+        
+        {% if tags %}
+            <div class="tags-list">
+                {% for tag in tags %}
+                    <div class="tag-item">
+                        <strong>{{ tag.name }}</strong>
+                        <small style="display: block; font-size: 0.8em; margin-top: 5px;">
+                            {{ tag.created_at|date:"d M Y" }}
+                        </small>
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <div class="tag-info">
+                <p>Ümumi teq sayı: <strong>{{ tags.count }}</strong></p>
+            </div>
+        {% else %}
+            <p style="text-align: center; color: #999;">Hələ heç bir teq əlavə edilməyib.</p>
+        {% endif %}
+        
+        <div style="text-align: center;">
+            <a href="{% url 'homepage' %}" class="back-link">← Ana səhifəyə qayıt</a>
+        </div>
+    </div>
+</body>
+</html>
